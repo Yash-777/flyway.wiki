@@ -57,6 +57,28 @@ The following can happen if createSchemas is true:
 +-----------+---------+------------------------------+----------+---------+
 ```
 
+maven log
+
+```
+---------------------------------------------------applied 1 migration to schema [V1__initialSchema.sql]
+Database: jdbc:mysql://localhost:3306/ (MySQL 8.0)
+[INFO] Creating schema `my_schema` ...
+[INFO] Creating Schema History table `my_schema`.`flyway_schema_history` ...
+[INFO] Current version of schema `my_schema`: null
+[INFO] Migrating schema `my_schema` to version "1 - my_schemabaseschemadata"
+[INFO] Successfully applied 1 migration to schema `my_schema`, now at version v1 (execution time 00:03.309s)
+[INFO] Flyway Community Edition 8.5.13 by Redgate
+[INFO] See what's new here: https://flywaydb.org/documentation/learnmore/releaseNotes#8.5.13
+
+---------------------------------------------------No migration necessary - validated 2 migrations [my_schema, V1__initialSchema.sql]
+[INFO] Database: jdbc:mysql://localhost:3306/ (MySQL 8.0)
+[INFO] Successfully validated 2 migrations (execution time 00:00.117s)
+[INFO] Current version of schema `my_schema`: 1
+[INFO] Schema `my_schema` is up to date. No migration necessary.
+[INFO] Flyway Community Edition 8.5.13 by Redgate
+[INFO] See what's new here: https://flywaydb.org/documentation/learnmore/releaseNotes#8.5.13
+```
+
 #### [Flyway Naming Patterns](https://www.red-gate.com/blog/database-devops/flyway-naming-patterns-matter)
 
 The default naming patterns within Flyway are [documented clearly](https://flywaydb.org/documentation/migrations#naming). You have a prefix that determines the type of file, whether a `versioned migration` (**V**), an `undo migration` (**U**), or a `repeatable migration` (**R**). That goes at the front of the file name. Next, you have a version number. This can be almost any format that you like, but it has to be unique for any given migration (although a versioned migration and an undo migration must share a common version number) and it has to be logically ordered. Then, you add two underscores, in order to separate the functional naming aspects of the file from the purely descriptive. After that, it’s just text. You can use an underscore between words and it will be translated as spaces. There’s even a neat graphic describing this:

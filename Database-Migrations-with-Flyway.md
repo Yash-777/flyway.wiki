@@ -1,6 +1,13 @@
 
 #### Flyway by Redgate
 
+Flyway is an open-source database-migration tool.
+
+> There are 2 approaches when it comes to a database build:
+
+ * **Full build from scratch** [`flyway:clean`, `flyway:migrate`] – spin up a new, empty database or clean a database dedicated for builds and then apply all the migration scripts to take it from 0 to the latest version  
+ * **Incremental builds** [`flyway:migrate`] – have an existing database dedicated for builds.  _Do not clean it.  Just run flyway migrate to apply the new migration_ scripts
+
 > Schema creation
 
 By default, Flyway will attempt to create the schemas provided by the schemas and defaultSchema configuration options. This behavior can be toggled with the createSchemas configuration option.
@@ -221,16 +228,30 @@ Open Source Edition - pom.xml
 ```xml
 <build>
     ...
-    <plugin>
-        <groupId>org.flywaydb</groupId>
-        <artifactId>flyway-maven-plugin</artifactId>
-        <version>10.0.1</version>
-    </plugin>
+<plugin>
+    <groupId>org.flywaydb</groupId>
+    <artifactId>flyway-maven-plugin</artifactId>
+    <version>8.5.13</version> <!-- 10.0.1 -->
+    
+    <dependencies>
+        <!-- Flyway -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+            <version>8.0.5</version>
+        </dependency>
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.28</version>
+        </dependency>
+    </dependencies>
+</plugin>
     ...
 </build>
 ```
 
-Flyway Community Edition - pom.xml
+Flyway Community Edition - `pom.xml`
 
 ```xml
 <pluginRepositories>
@@ -267,14 +288,21 @@ Flyway Community Edition - pom.xml
 
 > NOTE: By downloading Flyway Teams/Enterprise Maven Plugin you confirm that you have read and agree to the terms of the [Redgate EULA](https://www.red-gate.com/assets/purchase/assets/subscription-license.pdf?_ga=2.265045707.556964523.1656332792-1685764737.1620948215).
 
+> `Maven Runconfiguration`
+
+|  |  |
+| :-- | :-- |
+| Name | `Flyway Migrate` |
+| Base Directory | `${workspace_loc:/MyApp}` |
+| Goals | `--non-recursive`<br/>` -Dflyway.url=jdbc:mysql://${env.FLYWAY_HOST}:3306/`<br/>` -Dflyway.configFiles=resources/config/local/myFlywayConfig.conf`<br/>` flyway:migrate` |
 
 > we create `myFlywayConfig.conf` in `$PROJECT_ROOT` with the following content:
 ```properties
-flyway.createSchemas=true
-flyway.schemas=app-db
-flyway.url=jdbc:mysql://localhost:3306/
+#flyway.url=jdbc:mysql://localhost:3306/
 flyway.user=root
 flyway.password=root
+flyway.createSchemas=true
+flyway.schemas=app-db
 flyway.locations=filesystem:resources/db/migration
 flyway.placeholderReplacement=false
 ```
